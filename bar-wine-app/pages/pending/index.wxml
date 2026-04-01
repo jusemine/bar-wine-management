@@ -1,0 +1,64 @@
+<!--pages/pending/index.wxml-->
+<view class="container">
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab {{currentTab === 'recovery' ? 'active' : ''}}" bindtap="switchTab" data-tab="recovery">
+      回收酒水
+      <view wx:if="{{recoveryList.length > 0}}" class="tab-badge">{{recoveryList.length}}</view>
+    </view>
+    <view class="tab {{currentTab === 'storage' ? 'active' : ''}}" bindtap="switchTab" data-tab="storage">
+      存酒申请
+      <view wx:if="{{storageList.length > 0}}" class="tab-badge">{{storageList.length}}</view>
+    </view>
+  </view>
+  
+  <!-- 回收酒水列表 -->
+  <view wx:if="{{currentTab === 'recovery'}}" class="list-section">
+    <view wx:if="{{recoveryList.length === 0}}" class="empty">暂无待审批的回收申请</view>
+    
+    <view wx:for="{{recoveryList}}" wx:key="_id" class="card">
+      <view class="card-header">
+        <view class="card-title">{{item.wine_name}}</view>
+        <view class="card-status pending">待审批</view>
+      </view>
+      <view class="card-info">
+        <view class="info-row"><text class="info-label">申请人：</text><text class="info-value">{{item.waiter_name}}</text></view>
+        <view class="info-row"><text class="info-label">桌号：</text><text class="info-value">{{item.table_number}}</text></view>
+        <view class="info-row"><text class="info-label">数量：</text><text class="info-value">{{item.quantity}}</text></view>
+        <view wx:if="{{item.reason}}" class="info-row"><text class="info-label">原因：</text><text class="info-value">{{item.reason}}</text></view>
+      </view>
+      <view class="card-actions">
+        <input class="qty-confirm" type="number" placeholder="确认数量" data-id="{{item._id}}" data-type="recovery" bindinput="inputQty"/>
+        <view class="action-btns">
+          <button class="btn-approve" bindtap="handleApprove" data-id="{{item._id}}" data-type="recovery">通过</button>
+          <button class="btn-reject" bindtap="handleReject" data-id="{{item._id}}" data-type="recovery">拒绝</button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 存酒列表 -->
+  <view wx:if="{{currentTab === 'storage'}}" class="list-section">
+    <view wx:if="{{storageList.length === 0}}" class="empty">暂无待审批的存酒申请</view>
+    
+    <view wx:for="{{storageList}}" wx:key="_id" class="card">
+      <view class="card-header">
+        <view class="card-title">{{item.wine_name}}</view>
+        <view class="card-status pending">待审批</view>
+      </view>
+      <view class="card-info">
+        <view class="info-row"><text class="info-label">申请人：</text><text class="info-value">{{item.waiter_name}}</text></view>
+        <view class="info-row"><text class="info-label">桌号：</text><text class="info-value">{{item.table_number}}</text></view>
+        <view class="info-row"><text class="info-label">数量：</text><text class="info-value">{{item.quantity}}</text></view>
+        <view class="info-row"><text class="info-label">客人手机：</text><text class="info-value">{{item.customer_phone}}</text></view>
+      </view>
+      <view class="card-actions">
+        <input class="qty-confirm" type="number" placeholder="确认数量" data-id="{{item._id}}" data-type="storage" bindinput="inputQty"/>
+        <view class="action-btns">
+          <button class="btn-approve" bindtap="handleApprove" data-id="{{item._id}}" data-type="storage">通过</button>
+          <button class="btn-reject" bindtap="handleReject" data-id="{{item._id}}" data-type="storage">拒绝</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

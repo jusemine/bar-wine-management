@@ -1,0 +1,127 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding: 40rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* 登录区域 */
+.login-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 80rpx;
+}
+
+.logo-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.logo-text {
+  font-size: 40rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.btn-primary {
+  width: 500rpx;
+  height: 90rpx;
+  background: #fff;
+  color: #667eea;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 用户卡片 */
+.user-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+}
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.user-role {
+  font-size: 28rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+}
+
+.status-pending {
+  margin-top: 30rpx;
+  text-align: center;
+  color: #f59e0b;
+  font-size: 28rpx;
+  padding: 20rpx;
+  background: #fef3c7;
+  border-radius: 10rpx;
+}
+
+/* 功能菜单 */
+.menu-section {
+  margin-top: 20rpx;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30rpx;
+}
+
+.menu-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.menu-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.menu-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  background: #ef4444;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  min-width: 36rpx;
+  text-align: center;
+}

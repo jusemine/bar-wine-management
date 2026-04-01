@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/apply/apply",
+    "pages/recovery/submit",
+    "pages/recovery/edit",
+    "pages/storage/submit",
+    "pages/storage/edit",
+    "pages/my-applications/index",
+    "pages/pending/index",
+    "pages/records/index",
+    "pages/user-approval/index",
+    "pages/staff/index",
+    "pages/statistics/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "酒水管理",
+    "navigationBarTextStyle": "white"
+  },
+  "cloud": true,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

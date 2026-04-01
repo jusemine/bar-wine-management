@@ -1,0 +1,82 @@
+<!--pages/storage/submit.wxml-->
+<view class="container">
+  <view class="form-card">
+    <view class="form-title">存酒申请</view>
+    
+    <form bindsubmit="handleSubmit">
+      <!-- 桌号 -->
+      <view class="form-item">
+        <view class="form-label">桌号</view>
+        <input 
+          class="form-input" 
+          name="tableNumber" 
+          placeholder="请输入桌号（如：A01）"
+          value="{{formData.tableNumber}}"
+          bindinput="handleInput"
+        />
+      </view>
+      
+      <!-- 酒水名称 -->
+      <view class="form-item">
+        <view class="form-label">酒水名称</view>
+        <picker 
+          mode="selector" 
+          range="{{wineList}}" 
+          bindchange="bindWineChange"
+          value="{{wineIndex}}"
+        >
+          <view class="form-picker">
+            <text wx:if="{{wineIndex >= 0}}">{{wineList[wineIndex]}}</text>
+            <text wx:else class="placeholder">请选择酒水</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <!-- 数量 -->
+      <view class="form-item">
+        <view class="form-label">数量</view>
+        <view class="quantity-box">
+          <button class="qty-btn" bindtap="decreaseQty">-</button>
+          <input 
+            class="qty-input" 
+            type="number" 
+            name="quantity" 
+            value="{{formData.quantity}}"
+            bindinput="handleInput"
+          />
+          <button class="qty-btn" bindtap="increaseQty">+</button>
+        </view>
+      </view>
+      
+      <!-- 客人手机号 -->
+      <view class="form-item">
+        <view class="form-label">客人手机号</view>
+        <input 
+          class="form-input" 
+          type="number"
+          name="customerPhone" 
+          placeholder="请输入客人手机号"
+          maxlength="11"
+          value="{{formData.customerPhone}}"
+          bindinput="handleInput"
+        />
+      </view>
+      
+      <!-- 备注 -->
+      <view class="form-item">
+        <view class="form-label">备注（选填）</view>
+        <textarea 
+          class="form-textarea" 
+          name="remark" 
+          placeholder="其他备注信息"
+          value="{{formData.remark}}"
+          bindinput="handleInput"
+        />
+      </view>
+      
+      <!-- 提交按钮 -->
+      <button class="btn-submit" form-type="submit">提交申请</button>
+    </form>
+  </view>
+</view>
